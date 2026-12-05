@@ -47,6 +47,33 @@ class Entry {
         fill(192, 57, 43, alpha); noStroke(); ellipse(cx, cy - 22, 13, 13);
         fill(255, alpha); textAlign(CENTER, CENTER); textSize(8); text(badge, cx, cy - 22.5);
       }
+    } else if (category.equals("Vibe")) {
+      stroke(36, 41, 46, alpha * 0.75); strokeWeight(1.4); noFill();
+      if (var4.equals("Heavy Metal")) {
+        ellipse(cx, cy, 54, 54);
+        line(cx - 21, cy - 21, cx - 26, cy - 26); line(cx + 21, cy - 21, cx + 26, cy - 26);
+        line(cx - 21, cy + 21, cx - 26, cy + 26); line(cx + 21, cy + 21, cx + 26, cy + 26);
+      } else if (var4.equals("Hard Style")) {
+        ellipse(cx, cy, 54, 54);
+        line(cx, cy - 24, cx, cy - 31); line(cx, cy + 24, cx, cy + 31);
+        line(cx - 24, cy, cx - 31, cy); line(cx + 24, cy, cx + 31, cy);
+      } else if (var4.equals("Bass Boosted")) { ellipse(cx, cy, 54, 54); ellipse(cx, cy, 62, 62); }
+      else if (var4.equals("Rock")) quad(cx, cy - 31, cx + 31, cy, cx, cy + 31, cx - 31, cy);
+      else if (var4.equals("White Girl Pop")) {
+        ellipse(cx, cy, 54, 54); fill(26, 122, 138, alpha);
+        ellipse(cx - 19, cy - 19, 4, 4); ellipse(cx + 19, cy - 19, 4, 4);
+        ellipse(cx - 19, cy + 19, 4, 4); ellipse(cx + 19, cy + 19, 4, 4);
+      } else if (var4.equals("Podcast")) {
+        arc(cx, cy, 54, 54, 0.2, 1.3); arc(cx, cy, 54, 54, 1.8, 2.9);
+        arc(cx, cy, 54, 54, 3.4, 4.5); arc(cx, cy, 54, 54, 5.0, 6.1);
+      } else ellipse(cx, cy, 54, 54);
+
+      if (var2.equals("Morning")) line(cx - 12, cy - 22, cx - 16, cy - 28);
+      else if (var2.equals("Afternoon")) line(cx + 24, cy, cx + 31, cy);
+      else if (var2.equals("Evening")) line(cx + 15, cy + 20, cx + 20, cy + 27);
+      else if (var2.equals("Night")) line(cx - 15, cy + 20, cx - 20, cy + 27);
+      else if (var2.equals("All Day")) line(cx - 24, cy, cx - 31, cy);
+      if (var3.equals("Partner")) { fill(26, 122, 138, alpha); noStroke(); ellipse(cx + 23, cy - 23, 8, 8); }
     }
   }
 }
