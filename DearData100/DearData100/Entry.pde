@@ -74,6 +74,25 @@ class Entry {
       else if (var2.equals("Night")) line(cx - 15, cy + 20, cx - 20, cy + 27);
       else if (var2.equals("All Day")) line(cx - 24, cy, cx - 31, cy);
       if (var3.equals("Partner")) { fill(26, 122, 138, alpha); noStroke(); ellipse(cx + 23, cy - 23, 8, 8); }
+    } else if (category.equals("Energy")) {
+      float y1 = getEnergyY(var4); float y2 = getEnergyY(var5); float y3 = getEnergyY(var6);
+      stroke(36, 41, 46, alpha * 0.9); strokeWeight(2);
+      line(cx - 12, cy + y1, cx, cy + y2); line(cx, cy + y2, cx + 12, cy + y3);
+      drawEnergyDot(cx - 12, cy + y1, var4, alpha); drawEnergyDot(cx, cy + y2, var5, alpha); drawEnergyDot(cx + 12, cy + y3, var6, alpha);
+
+      int dots = 0;
+      if (var2.contains("Low")) dots = 1; else if (var2.contains("Med")) dots = 2; else if (var2.contains("High")) dots = 3;
+      float by = cy + 34;
+      if (var3.contains("Far-1h")) by = cy + 39;
+      if (var1.contains("Yes")) { noFill(); stroke(217, 119, 6, alpha); strokeWeight(1.3); quad(cx, by - 5, cx + 11, by, cx, by + 5, cx - 11, by); }
+      noStroke(); fill(217, 119, 6, alpha);
+      for (int i = 0; i < dots; i++) ellipse(cx + (i - (dots - 1) / 2.0) * 6, by, 4, 4);
     }
+  }
+
+  float getEnergyY(String s) { if (s.contains("High")) return -6; if (s.contains("Med")) return 2; return 10; }
+  void drawEnergyDot(float dx, float dy, String s, float alpha) {
+    if (s.contains("High")) fill(39, 138, 86, alpha); else if (s.contains("Low")) fill(192, 57, 43, alpha); else fill(217, 119, 6, alpha);
+    noStroke(); ellipse(dx, dy, 5.5, 5.5);
   }
 }
