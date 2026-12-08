@@ -88,4 +88,51 @@ void drawBackKey() {
 
   fill(ink); textAlign(LEFT, CENTER); textSize(11);
   text("Amber Dots = Caffeine (1-3)   |   Diamond Frame = Pre-Workout: Yes", 132, 532);
+
+  stroke(rule); line(55, 560, 650, 560);
+
+  textAlign(LEFT, TOP); fill(ink); textSize(13); text("4. OOP & DATASET ARCHITECTURE", 55, 572);
+  fill(muted); textSize(11.5);
+  text("- 36 Days tracked (Oct 23 - Nov 27) x 3 rows per day = 108 Entry objects\n" +
+       "- Breakdown: 19 Gym sessions, 13 Outside sessions, 4 Home / Sick Days\n" +
+       "- Each CSV row is instantiated in setup() as an Entry object storing its own\n" +
+       "  variables (var1-var6) and coordinates (x, y), and renders itself via display().", 55, 596, 595, 145);
+
+  fill(ink); textSize(15); text("SCAMPER DESIGN METHODOLOGY", 710, 102);
+  stroke(rule); line(710, 126, 1185, 126);
+
+  String[] letters = {"S", "C", "A", "M", "P", "E", "R"};
+  String[] titles = {
+    "SUBSTITUTE",
+    "COMBINE",
+    "ADAPT",
+    "MAGNIFY",
+    "PUT TO OTHER USE",
+    "ELIMINATE",
+    "REARRANGE"
+  };
+  String[] descs = {
+    "Replaced raw CSV numbers and words with visual primitives: squares, circles, music rings, and pulse lines.",
+    "Merged 3 separate rows per day (Activity, Vibe, Energy) onto one coordinate so 3 Entry objects form 1 glyph.",
+    "Adapted Lupi & Posavec's two-sided Dear Data postcard format into an interactive Processing sketch.",
+    "Highlighted Before -> Mid -> After energy shifts as high-contrast colored spikes and hover path links.",
+    "Repurposed a standard gym and caffeine log into a personal music, mood, and burnout self-portrait.",
+    "Stripped cluttered text labels off the front canvas so patterns stand out; raw data appears on hover.",
+    "Reorganized a linear 36-day table into 7 weekday columns (MON-SUN) linked by a timeline thread."
+  };
+
+  float sy = 140;
+  for (int i = 0; i < 7; i++) {
+    fill(ink); noStroke();
+    rect(710, sy + 2, 24, 24, 5);
+    fill(paper); textAlign(CENTER, CENTER); textSize(12);
+    text(letters[i], 722, sy + 13);
+
+    fill(redCol); textAlign(LEFT, TOP); textSize(12);
+    text(titles[i], 744, sy + 1);
+    fill(ink); textSize(11.5);
+    text(descs[i], 744, sy + 18, 440, 56);
+
+    sy += 86;
+  }
 }
