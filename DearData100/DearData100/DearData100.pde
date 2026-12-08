@@ -6,6 +6,7 @@ String[] daysOfWeek = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "
 String[] dayLabels = {"MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"};
 String[] filters = {"ALL", "GYM", "OUTSIDE", "SICK", "PRE-WORKOUT"};
 String activeFilter = "ALL";
+boolean flipped = false;
 int hoveredDay = -1;
 
 color paper = color(247, 243, 232);
@@ -41,11 +42,22 @@ void setup() {
 void draw() {
   background(paper); noFill(); stroke(rule); strokeWeight(1.5);
   rect(15, 15, width - 30, height - 30, 8);
+  if (flipped) drawBackKey();
+  else drawFrontPostcard();
+  drawFlipButton();
+}
 
-  fill(ink); textAlign(LEFT, TOP); textSize(20);
-  text("DEAR DATA 100 // SONIC HYPERTROPHY", 35, 28);
-  fill(muted); textSize(12);
-  text("36 Days  |  " + entries.length + " Entry Objects  |  Hover a glyph to inspect", 35, 55);
+void drawFlipButton() {
+  fill(ink); noStroke();
+  rect(775, 28, 140, 28, 14);
+  fill(paper); textAlign(CENTER, CENTER); textSize(11);
+  if (flipped) text("BACK TO CHART", 845, 41);
+  else text("VIEW KEY & SCAMPER", 845, 41);
+}
+
+void drawFrontPostcard() {
+  fill(ink); textAlign(LEFT, TOP); textSize(20); text("DEAR DATA 100 // SONIC HYPERTROPHY", 35, 28);
+  fill(muted); textSize(12); text("36 Days  |  " + entries.length + " Entry Objects  |  Hover a glyph to inspect", 35, 55);
 
   float bx = 35;
   for (int i = 0; i < filters.length; i++) {
@@ -116,11 +128,17 @@ boolean matchesFilter(int d) {
 }
 
 void mousePressed() {
-  float bx = 35;
-  for (int i = 0; i < filters.length; i++) {
-    textSize(11); float bw = textWidth(filters[i]) + 20;
-    if (mouseX >= bx && mouseX <= bx + bw && mouseY >= 82 && mouseY <= 106) activeFilter = filters[i];
-    bx += bw + 8;
+  if (mouseX >= 775 && mouseX <= 915 && mouseY >= 28 && mouseY <= 56) {
+    flipped = !flipped;
+    return;
+  }
+  if (!flipped) {
+    float bx = 35;
+    for (int i = 0; i < filters.length; i++) {
+      textSize(11); float bw = textWidth(filters[i]) + 20;
+      if (mouseX >= bx && mouseX <= bx + bw && mouseY >= 82 && mouseY <= 106) activeFilter = filters[i];
+      bx += bw + 8;
+    }
   }
 }
 
